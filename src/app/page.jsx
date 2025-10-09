@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export default function Page() {
-  const [ideias, setIdeias] = useState([]);
+  const [ideas, setIdeias] = useState([]);
   const [titulo, setTitulo] = useState("");
   const [descricao, setDescricao] = useState("");
   const [editId, setEditId] = useState(null);
@@ -20,7 +20,7 @@ export default function Page() {
 
   const adicionarIdeia = async () => {
     if (!titulo || !descricao) return;
-    await fetch("/api/ideas/", {
+    await fetch("/api/ideas", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ titulo, descricao })
@@ -55,7 +55,7 @@ export default function Page() {
 
   return (
     <main className="idea-container">
-      <h1>💡 Depósito de Ideias</h1>
+      <h1>💡 Depósito de Ideais</h1>
 
       <div>
         <input
@@ -78,7 +78,7 @@ export default function Page() {
       </div>
 
       <ul>
-        {ideias.map((idea) => (
+        {ideas.map((idea) => (
           <li key={idea.id}>
             <div>
               <strong>{idea.titulo}</strong>: {idea.descricao}
