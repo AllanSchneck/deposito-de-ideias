@@ -9,7 +9,7 @@ export default function Page() {
   const [editId, setEditId] = useState(null);
 
   const carregarIdeias = () => {
-    fetch("/api/ideas")
+    fetch("/api/idea/")
       .then(res => res.json())
       .then(data => setIdeias(data));
   };
@@ -20,7 +20,7 @@ export default function Page() {
 
   const adicionarIdeia = async () => {
     if (!titulo || !descricao) return;
-    await fetch("/api/ideas", {
+    await fetch("/api/idea/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ titulo, descricao })
@@ -31,7 +31,7 @@ export default function Page() {
   };
 
   const deletarIdeia = async (id) => {
-    await fetch(`/api/ideas/?id=${id}`, { method: "DELETE" });
+    await fetch(`/api/idea/?id=${id}`, { method: "DELETE" });
     carregarIdeias();
   };
 
@@ -42,7 +42,7 @@ export default function Page() {
   };
 
   const salvarEdicao = async () => {
-    await fetch("/api/ideas", {
+    await fetch("/api/idea/", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: editId, titulo, descricao })
