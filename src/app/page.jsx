@@ -20,7 +20,7 @@ export default function Page() {
 
   const adicionarIdeia = async () => {
     if (!titulo || !descricao) return;
-    await fetch("/api/ideas", {
+    await fetch("https://deposito-de-ideias-l0ou72q4g-allanschnecks-projects.vercel.app/api/ideas", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ titulo, descricao })
@@ -31,7 +31,7 @@ export default function Page() {
   };
 
   const deletarIdeia = async (id) => {
-    await fetch(`/api/ideas/?id=${id}`, { method: "DELETE" });
+    await fetch(`https://deposito-de-ideias-l0ou72q4g-allanschnecks-projects.vercel.app/api/ideas/?id=${id}`, { method: "DELETE" });
     carregarIdeias();
   };
 
@@ -42,7 +42,7 @@ export default function Page() {
   };
 
   const salvarEdicao = async () => {
-    await fetch("/api/ideas", {
+    await fetch("https://deposito-de-ideias-l0ou72q4g-allanschnecks-projects.vercel.app/api/ideas", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: editId, titulo, descricao })
