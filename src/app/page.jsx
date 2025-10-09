@@ -9,7 +9,7 @@ export default function Page() {
   const [editId, setEditId] = useState(null);
 
   const carregarIdeias = () => {
-    fetch("/api/idea/")
+    fetch("/api/ideas")
       .then(res => res.json())
       .then(data => setIdeias(data));
   };
@@ -20,7 +20,7 @@ export default function Page() {
 
   const adicionarIdeia = async () => {
     if (!titulo || !descricao) return;
-    await fetch("/api/ideas/", {
+    await fetch("/api/ideas", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ titulo, descricao })
@@ -42,7 +42,7 @@ export default function Page() {
   };
 
   const salvarEdicao = async () => {
-    await fetch("/api/ideas/", {
+    await fetch("/api/ideas", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: editId, titulo, descricao })
