@@ -3,36 +3,41 @@
 import { useEffect, useState } from "react";
 
 export default function Page() {
-  const [ideas, setIdeias] = useState([]);
+  const [ideias, setIdeias] = useState([]);
   const [titulo, setTitulo] = useState("");
   const [descricao, setDescricao] = useState("");
   const [editId, setEditId] = useState(null);
 
-  const carregarIdeias = () => {
-    fetch("/api/ideas")
-      .then(res => res.json())
-      .then(data => setIdeias(data));
-  };
-
+  // Carrega ideias do localStorage ao iniciar
   useEffect(() => {
-    carregarIdeias();
+    const dadosSalvos = localStorage.getItem("ideias");
+    if (dadosSalvos) {
+      setIdeias(JSON.parse(dadosSalvos));
+    }
   }, []);
 
-  const adicionarIdeia = async () => {
+  // Atualiza localStorage sempre que ideias mudar
+  useEffect(() => {
+    localStorage.setItem("ideias", JSON.stringify(ideias));
+  }, [ideias]);
+
+  const adicionarIdeia = () => {
     if (!titulo || !descricao) return;
-    await fetch("/api/ideas", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ titulo, descricao })
-    });
+
+    const novaIdeia = {
+      id: Date.now(),
+      titulo,
+      descricao,
+    };
+
+    setIdeias([...ideias, novaIdeia]);
     setTitulo("");
     setDescricao("");
-    carregarIdeias();
   };
 
-  const deletarIdeia = async (id) => {
-    await fetch(`/api/ideas/?id=${id}`, { method: "DELETE" });
-    carregarIdeias();
+  const deletarIdeia = (id) => {
+    const atualizadas = ideias.filter((ideia) => ideia.id !== id);
+    setIdeias(atualizadas);
   };
 
   const iniciarEdicao = (idea) => {
@@ -41,34 +46,35 @@ export default function Page() {
     setDescricao(idea.descricao);
   };
 
-  const salvarEdicao = async () => {
-    await fetch("/api/ideas", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: editId, titulo, descricao })
-    });
+  const salvarEdicao = () => {
+    const atualizadas = ideias.map((ideia) =>
+      ideia.id === editId
+        ? { ...ideia, titulo, descricao }
+        : ideia
+    );
+
+    setIdeias(atualizadas);
     setEditId(null);
     setTitulo("");
     setDescricao("");
-    carregarIdeias();
   };
 
   return (
     <main className="idea-container">
-      <h1>💡 Depósito de Ideais</h1>
+      <h1>💡 Depósito de Ideias </h1>
 
       <div>
         <input
           type="text"
           placeholder="Título"
           value={titulo}
-          onChange={e => setTitulo(e.target.value)}
+          onChange={(e) => setTitulo(e.target.value)}
         />
         <input
           type="text"
           placeholder="Descrição"
           value={descricao}
-          onChange={e => setDescricao(e.target.value)}
+          onChange={(e) => setDescricao(e.target.value)}
         />
         {editId ? (
           <button onClick={salvarEdicao}>Salvar</button>
@@ -78,7 +84,7 @@ export default function Page() {
       </div>
 
       <ul>
-        {ideas.map((idea) => (
+        {ideias.map((idea) => (
           <li key={idea.id}>
             <div>
               <strong>{idea.titulo}</strong>: {idea.descricao}
